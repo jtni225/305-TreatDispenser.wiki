@@ -13,4 +13,4 @@
 # Assembly:
 The wiring for the treat dispenser was completed following the following schematics using the above components.
 The first set-up was for the motor driver with the schematic shown below.
-![]()
+![](https://github.com/jtni225/305-TreatDispenser/blob/master/Motor_schem.png)
