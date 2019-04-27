@@ -267,3 +267,4 @@ while True:
 # Dispenser waits 10 seconds before dispensing again
         time.sleep(10)
 ```
+With everything assembled the final script was run and treats were successfully Dispensed. 
