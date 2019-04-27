@@ -47,7 +47,7 @@ for i in range(512):
 GPIO.cleanup()
 ```
 The motion sensor with LED was then implemented using the following schematic.
-![]()
+![](https://github.com/jtni225/305-TreatDispenser/blob/master/Motion_schem.png)
 The sensor was then tested using the following code.
 ```python
 import RPi.GPIO as GPIO
@@ -65,3 +65,4 @@ while True:
         print "Yes",i
         GPIO.output(3,1)
 ```
+The Raspberry Pi Camera was then installed into the appropriate spot and tested using the following script, camera.py
