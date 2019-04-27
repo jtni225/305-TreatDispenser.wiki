@@ -1,8 +1,9 @@
-Treat Dispenser
+#Treat Dispenser
+#Amelia Bolin, James Nichols, and Thomas Ruggles
 
-Parts:
-ULN2003 5V Stepper Motor + ULN2003 Driver Board for Arduino
-Raspberry Pi Camera
-Raspberry Pi Model B+
-HX711 ADC Converter Breakout Module Digital Load Cell Weight Sensor 5KG
-5V 3A power DC power adapter
+#Parts:
+-ULN2003 5V Stepper Motor + ULN2003 Driver Board for Arduino
+-Raspberry Pi Camera
+-Raspberry Pi Model B+
+-HX711 ADC Converter Breakout Module Digital Load Cell Weight Sensor 5KG
+-5V 3A power DC power adapter
