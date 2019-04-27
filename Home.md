@@ -48,7 +48,7 @@ GPIO.cleanup()
 ```
 The motion sensor with LED was then implemented using the following schematic.
 ![](https://github.com/jtni225/305-TreatDispenser/blob/master/Motion_schem.png)
-The sensor was then tested using the following code.
+The sensor was then tested using the following script, Motor2.py, which verified the motor could turn a full 180 degrees and power off.
 ```python
 import RPi.GPIO as GPIO
 import time
@@ -65,4 +65,16 @@ while True:
         print "Yes",i
         GPIO.output(3,1)
 ```
-The Raspberry Pi Camera was then installed into the appropriate spot and tested using the following script, camera.py
+The Raspberry Pi Camera was then installed into the appropriate spot and tested using the following script, camera.py, which verified the camera powered on and was able to record video.
+```python
+from picamera import PiCamera
+from time import sleep
+
+camera = PiCamera()
+
+camera.start_preview()
+camera.start_recording('/home/pi/Desktop/Treat/video.h264')
+sleep(10)
+camera.stop_recording()
+camera.stop_preview()
+```
