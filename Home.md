@@ -14,3 +14,35 @@
 The wiring for the treat dispenser was completed following the following schematics using the above components.
 The first set-up was for the motor driver with the schematic shown below.
 ![](https://github.com/jtni225/305-TreatDispenser/blob/master/Motor_schem.png)
+The motor was then tested using the following python script motor2.py.
+'''
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BOARD)
+
+control_pins = [31,33,35,37]
+
+for pin in control_pins:
+	GPIO.setup(pin, GPIO.OUT)
+	GPIO.output(pin, 0)
+	
+halfstep_seq = [
+	[1,0,0,0],
+	[1,1,0,0],
+	[0,1,0,0],
+	[0,1,1,0],
+	[0,0,1,0],
+	[0,0,1,1],
+	[0,0,0,1],
+	[1,0,0,1]
+]
+
+for i in range(512):
+	for halfstep in range(8):
+		for pin in range(4):
+			GPIO.output(control_pins[pin], halfstep_seq[halfstep][pin])
+		time.sleep(0.001)
+		
+GPIO.cleanup()
+'''
