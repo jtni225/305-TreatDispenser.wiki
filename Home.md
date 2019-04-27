@@ -10,7 +10,7 @@
 * Container for Treats
 * Jumper Wires
 
-# Assembly:
+# Assembly/Testing:
 The wiring for the treat dispenser was completed following the following schematics using the above components.
 The first set-up was for the motor driver with the schematic shown below.
 ![](https://github.com/jtni225/305-TreatDispenser/blob/master/Motor_schem.png)
@@ -77,4 +77,63 @@ camera.start_recording('/home/pi/Desktop/Treat/video.h264')
 sleep(10)
 camera.stop_recording()
 camera.stop_preview()
+```
+A twillo and Gmail account were then set up for the dispenser and the scripts Myemail2.py and Text.py. Myemail2 was used to verify that an email containing the video of the animal eating could successfully be sent and Test was used to verify that a text could successfully be sent to the animal owner from the Twillo account.
+```python
+# Download the helper library from https://www.twilio.com/docs/python/install
+from twilio.rest import Client
+
+
+# Your Account Sid and Auth Token from twilio.com/console
+account_sid = ''
+auth_token = ''
+client = Client(account_sid, auth_token)
+
+message = client.messages \
+                .create(
+                     body="Treat dispenser on!",
+                     from_='',
+                     to=''
+                 )
+
+print(message.sid)
+```
+```python
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from email.mime.base import MIMEBase
+from email import encoders
+
+email_user = ''
+email_password = ''
+email_send = ''
+
+subject = 'Treat Time!'
+
+msg = MIMEMultipart()
+msg['From'] = email_user
+msg['To'] = email_send
+msg['Subject'] = subject
+
+body = 'Hi there, your pet just got a treat!'
+msg.attach(MIMEText(body,'plain'))
+
+filename='/home/pi/Desktop/Treat/video.h264'
+attachment  =open(filename,'rb')
+
+part = MIMEBase('application','octet-stream')
+part.set_payload((attachment).read())
+encoders.encode_base64(part)
+part.add_header('Content-Disposition',"attachment; filename= "+filename)
+
+msg.attach(part)
+text = msg.as_string()
+server = smtplib.SMTP('smtp.gmail.com',587)
+server.starttls()
+server.login(email_user,email_password)
+
+
+server.sendmail(email_user,email_send,text)
+server.quit()
 ```
