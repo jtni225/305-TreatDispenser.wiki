@@ -79,6 +79,7 @@ camera.stop_recording()
 camera.stop_preview()
 ```
 The load cell was then implemented using the below schematic and the script Load.py was created through modifications of a script from https://github.com/tatobari/hx711py. This script conducted a tare on the cell seroing out the weight when it first turned on. It then would read the weight of the dispenser and if the weight was below 25 grams would send a text to the owner notifying them that the treats were low. This script is shown below.
+![](https://github.com/jtni225/305-TreatDispenser/blob/master/Load_Cell_schem.png)
 ```python
 import time
 import sys
