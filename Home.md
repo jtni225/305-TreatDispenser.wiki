@@ -46,3 +46,22 @@ for i in range(512):
 		
 GPIO.cleanup()
 ```
+The motion sensor with LED was then implemented using the following schematic.
+![]()
+The sensor was then tested using the following code.
+```python
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setup(11,GPIO.IN)
+GPIO.setup(3,GPIO.OUT)
+
+while True:
+    i=GPIO.input(11)
+    if i==0:
+        print "Nope",i
+        time.sleep(1)
+    elif i==1:
+        print "Yes",i
+        GPIO.output(3,1)
+```
