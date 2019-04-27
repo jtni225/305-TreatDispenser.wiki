@@ -7,3 +7,8 @@
 * Raspberry Pi Model B+
 * HX711 ADC Converter Breakout Module Digital Load Cell Weight Sensor 5KG
 * 5V 3A power DC power adapter
+* Container for Treats
+* Jumper Wires
+
+# Assembly:
+The wiring for the treat dispenser was completed following the following schematic using the above components
