@@ -1,6 +1,8 @@
 # Treat Dispenser
 # Amelia Bolin, James Nichols, and Thomas Ruggles
 
+# Summary
+The team was tasked with creating a circuits project to demonstrate our abilities and skills developed during BAE 305. Thus the team decided to create a pet treat dispenser. This dispenser would use a motion sensor to detect if an animal was nearby then signal a stepper motor to spin and dispense treats. A camera would then record the animal enjoying their treat and the video would be emailed to the owner. A text would also be sent to the owner to notify them of their animal getting a treat and how many treats were dispensed per day. A load cell was also implemented to monitor the weight of the dispenser so that when treats were running low the owner could be notified via text message. This was accomplished utilizing a Raspberry Pi as the micro-controller. Once all of the individual systems were set-up and tested they were implemented together and the treat dispenser was created.
 # Parts:
 * ULN2003 5V Stepper Motor + ULN2003 Driver Board for Arduino
 * Raspberry Pi Camera
@@ -362,4 +364,7 @@ while True:
 # Dispenser waits 10 seconds before dispensing again
         time.sleep(10)
 ```
-With everything assembled the final script was run and treats were successfully Dispensed. 
+With everything assembled the final script was run and treats were successfully Dispensed. The Load cell script was run separately in order to accurately detect treat levels.
+
+# Results/Future Work
+The treat dispenser was successful in accomplishing its goals. It was able to properly identify when an animal walked nearby, trigger the motor, record the animal eating, and text and email the owner on almost every trial conducted. It was also simultaneously able to use the load cell to properly determine the weight of the dispenser and notify the owner if treats were running low. However, there were difficulties encountered with the load cell properly reading weight on every trial. Thus, we recommend for future work that more solid connections with the load cell be implemented so that the owners do not receive improper notifications of low treat levels.
